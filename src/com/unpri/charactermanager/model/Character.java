@@ -20,7 +20,7 @@ public class Character {
     public Character(String name, CharacterType type, int level) {
         this.name = name;
         this.type = type;
-        this.mana = 50;
+        this.mana = 100;
         setLevel(level);
     }
 
@@ -62,7 +62,7 @@ public class Character {
 
         // HP dan Attack dihitung berdasarkan level
         this.hitPoints = 100 * level;
-        this.attack = 10 * level;
+        this.attack = 20 * level;
     }
 
     // Getter HitPoints
