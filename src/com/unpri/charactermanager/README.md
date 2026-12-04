@@ -1,49 +1,48 @@
-# Character Manager — TP3 (Java Visual SIH-6406)
+TP3 — Sprint #1
+Implementasi dasar Character Manager menggunakan Java dengan class, object, constructor, enum, encapsulation, getter, setter, level up, mana, dan isAlive().
 
-## Deskripsi
+TP5 — Sprint #2
+Pada tugas TP5, project Character Manager dikembangkan dengan menambahkan pengelolaan karakter melalui class CharacterManager. Fitur yang ditambahkan meliputi:
 
-Character Manager adalah program sederhana berbasis Java untuk mengelola karakter game. Program ini menerapkan konsep Object-Oriented Programming (OOP), seperti class, object, constructor, encapsulation, getter, setter, dan method. Program juga memiliki fitur pengelolaan mana dan pemeriksaan status kehidupan karakter.
+equals() untuk membandingkan karakter berdasarkan nama.
+addCharacter() untuk menambahkan karakter.
+findByName() untuk mencari karakter.
+removeCharacter() untuk menghapus karakter.
+getTotalCharacters() untuk menghitung karakter.
+getAllCharacters() untuk mengembalikan salinan ArrayList.
+getAverageLevel() untuk menghitung rata-rata level.
+findByType() untuk mencari karakter berdasarkan jenis.
+findStrongest() untuk mencari karakter dengan attack tertinggi.
+Screenshot TP5
+![Output TP5 Character Manager] (alt text alt text alt text)
 
-## Fitur Program
+Penjelasan Fitur Analitik
+Fitur tambahan yang dibuat adalah findStrongest(). Method ini digunakan untuk mencari karakter dengan nilai attack tertinggi dari seluruh karakter yang tersimpan dalam CharacterManager.
 
-- Membuat karakter dengan tipe WARRIOR, MAGE, ARCHER, dan HEALER.
-- Menggunakan dua constructor.
-- Mengatur level karakter.
-- Menghitung hitPoints dan attack berdasarkan level.
-- Menaikkan level menggunakan method levelUp().
-- Mengatur mana menggunakan getMana() dan setMana().
-- Memvalidasi agar mana tidak bernilai negatif.
-- Memeriksa status kehidupan menggunakan isAlive().
-- Menampilkan informasi karakter menggunakan toString().
+Fitur ini berguna untuk mengetahui karakter yang memiliki kemampuan serangan paling tinggi. Method menggunakan getter getAttack() untuk mengambil nilai attack sehingga atribut tetap terlindungi melalui encapsulation.
 
-## Struktur Folder
+Method mengembalikan null jika belum terdapat karakter dalam manager. Dengan demikian, program dapat menghindari error ketika melakukan pencarian pada ArrayList kosong.
 
-text
-CharacterManager_TP3/
-├── CharacterManager/
-│   ├── src/
-│   │   └── com/
-│   │       └── unpri/
-│   │           └── charactermanager/
-│   │               ├── Main.java
-│   │               └── model/
-│   │                   ├── Character.java
-│   │                   └── CharacterType.java
-│   └── output-program.png
-├── README.md
-└── .gitignore
+Struktur Folder
+CharacterManager/
+├── src/
+│   └── com/
+│       └── unpri/
+│           └── charactermanager/
+│               ├── Main.java
+│               └── model/
+│                   ├── Character.java
+│                   ├── CharacterType.java
+│                   └── CharacterManager.java
+├── screenshot/
+│   ├── ![alt text](<Screenshot 2026-12-04 150026.png>)
+│   └── ![alt text](<Screenshot 2026-12-04 150038.png>)
+└── README.md
+Identitas Mahasiswa
+Nama: [Rahmat Hinsah Surya Putra]
+NIM: [253303621251]
+Kelas: [SI PagiB]
+Mata Kuliah: Java Visual
 
-
-## Screenshot Output Program
-![alt text](<Screenshot 2026-12-04 131943.png>)
-
-## Identitas Mahasiswa
-
-- *Nama:* Rahmat Hinsah Surya Putra 
-- *NIM:* 253303621251
-- *Program Studi:* Sistem Informasi
-- *Universitas:* Universitas Prima Indonesia
-- *Mata Kuliah:* Java Visual (SIH-6406)
-
-## Link Google Docs — Bagian D
-   (https://docs.google.com/document/d/1Oa6fH4OMlWYu9dQ9HGzbVMp7Wm_wkmgGlA37yg_No-w/edit?usp=sharing)
+Google Docs TP5
+[https://docs.google.com/document/d/1U3hpXcdxr9esQDYQ1wy4motyVTr7KuZ83ZJXvpA68B4/edit?usp=sharing]
