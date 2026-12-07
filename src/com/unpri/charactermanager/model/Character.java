@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.Objects;
@@ -12,51 +11,69 @@ public class Character {
     private int attack;
     private int mana;
 
-    // Menghitung total objek Character yang dibuat
     private static int totalCharacterCreated = 0;
 
-    // Constructor pertama
     public Character(String name, CharacterType type) {
         this(name, type, 1);
     }
 
-    // Constructor kedua
     public Character(String name, CharacterType type, int level) {
-        this.name = name;
-        this.type = type;
+        setName(name);
+        setType(type);
         this.mana = 50;
         setLevel(level);
 
         totalCharacterCreated++;
     }
 
-    // Getter dan Setter Name
     public String getName() {
         return name;
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Nama karakter tidak boleh kosong!"
+            );
+        }
+
+        this.name = name.trim();
     }
 
-    // Getter dan Setter Type
     public CharacterType getType() {
         return type;
     }
 
     public void setType(CharacterType type) {
+        if (type == null) {
+            throw new IllegalArgumentException(
+                "Role karakter harus dipilih!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                "MAGE tidak boleh memiliki level lebih dari 60!"
+            );
+        }
+
         this.type = type;
     }
 
-    // Getter dan Setter Level
     public int getLevel() {
         return level;
     }
 
     public void setLevel(int level) {
-        if (level < 1) {
+        if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                "Level tidak boleh kurang dari 1!"
+                "Level harus berada antara 1 sampai 99!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                "MAGE tidak boleh memiliki level lebih dari 60!"
             );
         }
 
@@ -65,7 +82,6 @@ public class Character {
         this.attack = 10 * level;
     }
 
-    // Getter dan Setter HitPoints
     public int getHitPoints() {
         return hitPoints;
     }
@@ -80,7 +96,6 @@ public class Character {
         this.hitPoints = hitPoints;
     }
 
-    // Getter dan Setter Attack
     public int getAttack() {
         return attack;
     }
@@ -95,7 +110,6 @@ public class Character {
         this.attack = attack;
     }
 
-    // Getter dan Setter Mana
     public int getMana() {
         return mana;
     }
@@ -110,22 +124,18 @@ public class Character {
         this.mana = mana;
     }
 
-    // Method Level Up
     public void levelUp() {
         setLevel(this.level + 1);
     }
 
-    // Mengecek status hidup karakter
     public boolean isAlive() {
         return hitPoints > 0;
     }
 
-    // Menghitung total karakter yang pernah dibuat
     public static int getTotalCharacterCreated() {
         return totalCharacterCreated;
     }
 
-    // Membandingkan karakter berdasarkan nama
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -144,7 +154,6 @@ public class Character {
         );
     }
 
-    // HashCode harus konsisten dengan equals
     @Override
     public int hashCode() {
         return Objects.hash(
@@ -152,7 +161,6 @@ public class Character {
         );
     }
 
-    // Menampilkan informasi karakter
     @Override
     public String toString() {
         return "Character {" +

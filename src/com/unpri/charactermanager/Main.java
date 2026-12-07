@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
@@ -13,39 +12,35 @@ public class Main {
     public static void main(String[] args) {
 
         // Membuat CharacterManager
-        CharacterManager manager = new CharacterManager();
+        CharacterManager manager =
+            new CharacterManager();
 
-        // Membuat karakter pertama
+        // Membuat 6 karakter
         Character character1 = new Character(
             "Arthur", CharacterType.WARRIOR, 5
         );
 
-        // Membuat karakter kedua
         Character character2 = new Character(
             "Merlin", CharacterType.MAGE, 8
         );
 
-        // Membuat karakter ketiga
         Character character3 = new Character(
             "Robin", CharacterType.ARCHER, 3
         );
 
-        // Membuat karakter keempat
         Character character4 = new Character(
             "Luna", CharacterType.HEALER, 4
         );
 
-        // Karakter tambahan pertama
         Character character5 = new Character(
             "Thor", CharacterType.WARRIOR, 7
         );
 
-        // Karakter tambahan kedua
         Character character6 = new Character(
-            "Elena", CharacterType.MAGE, 6
+            "Elena", CharacterType.MAGE, 1
         );
 
-        // Menambahkan semua karakter ke manager
+        // Menambahkan karakter ke CharacterManager
         manager.addCharacter(character1);
         manager.addCharacter(character2);
         manager.addCharacter(character3);
@@ -53,7 +48,7 @@ public class Main {
         manager.addCharacter(character5);
         manager.addCharacter(character6);
 
-        // Menjalankan GUI melalui Event Dispatch Thread
+        // Menjalankan GUI menggunakan SwingUtilities
         SwingUtilities.invokeLater(() -> {
 
             new MainWindow(manager);

@@ -1,4 +1,3 @@
-
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
@@ -7,26 +6,47 @@ public class CharacterManager {
 
     private ArrayList<Character> characters;
 
-    // Constructor
+    private static final int MAX_CHARACTERS = 20;
+
     public CharacterManager() {
         characters = new ArrayList<>();
     }
 
-    // Menambahkan karakter dan menolak nama duplikat
-    public boolean addCharacter(Character character) {
+    // Memeriksa nama karakter yang sudah digunakan
+    public boolean isNameTaken(String name) {
 
-        if (character == null) {
+        if (name == null) {
             return false;
         }
 
-        if (characters.contains(character)) {
-            System.out.println(
-                "Karakter dengan nama " +
-                character.getName() +
-                " sudah tersedia!"
-            );
+        for (Character character : characters) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
 
-            return false;
+        return false;
+    }
+
+    // Menambahkan karakter
+    public boolean addCharacter(Character character) {
+
+        if (character == null) {
+            throw new IllegalArgumentException(
+                "Character tidak boleh null!"
+            );
+        }
+
+        if (isNameTaken(character.getName())) {
+            throw new IllegalArgumentException(
+                "Nama karakter sudah digunakan!"
+            );
+        }
+
+        if (characters.size() >= MAX_CHARACTERS) {
+            throw new IllegalArgumentException(
+                "Maksimal hanya boleh memiliki 20 karakter!"
+            );
         }
 
         characters.add(character);
@@ -39,14 +59,10 @@ public class CharacterManager {
         return true;
     }
 
-    // Mencari karakter berdasarkan nama
     public Character findByName(String name) {
 
         for (Character character : characters) {
-
-            if (character.getName() != null &&
-                character.getName().equalsIgnoreCase(name)) {
-
+            if (character.getName().equalsIgnoreCase(name)) {
                 return character;
             }
         }
@@ -54,40 +70,26 @@ public class CharacterManager {
         return null;
     }
 
-    // Menghapus karakter berdasarkan nama
     public boolean removeCharacter(String name) {
 
         Character character = findByName(name);
 
         if (character != null) {
             characters.remove(character);
-
-            System.out.println(
-                "Karakter " + name +
-                " berhasil dihapus!"
-            );
-
             return true;
         }
-
-        System.out.println(
-            "Karakter " + name + " tidak ditemukan!"
-        );
 
         return false;
     }
 
-    // Menghitung jumlah karakter
     public int getTotalCharacters() {
         return characters.size();
     }
 
-    // Mengembalikan salinan ArrayList
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
-    // Mini Challenge 1: menghitung rata-rata level
     public double getAverageLevel() {
 
         if (characters.isEmpty()) {
@@ -103,13 +105,11 @@ public class CharacterManager {
         return (double) totalLevel / characters.size();
     }
 
-    // Mini Challenge 2: mencari karakter berdasarkan tipe
     public ArrayList<Character> findByType(CharacterType type) {
 
         ArrayList<Character> result = new ArrayList<>();
 
         for (Character character : characters) {
-
             if (character.getType() == type) {
                 result.add(character);
             }
@@ -118,11 +118,6 @@ public class CharacterManager {
         return result;
     }
 
-    /**
-     * Mencari karakter dengan nilai attack tertinggi.
-     * @return karakter dengan attack tertinggi,
-     * atau null jika daftar karakter kosong.
-     */
     public Character findStrongest() {
 
         if (characters.isEmpty()) {
@@ -132,10 +127,7 @@ public class CharacterManager {
         Character strongest = characters.get(0);
 
         for (Character character : characters) {
-
-            if (character.getAttack() >
-                strongest.getAttack()) {
-
+            if (character.getAttack() > strongest.getAttack()) {
                 strongest = character;
             }
         }
